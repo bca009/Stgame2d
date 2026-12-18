@@ -25,11 +25,10 @@
             w.player = this.physics.add.sprite(400, 500, 'defiant')
                 .setCollideWorldBounds(true).setDrag(1200).setDepth(10);
 
-            this.add.particles(0, 0, 'spark', {
-                speed: { min: 20, max: 70 }, angle: { min: 80, max: 100 },
-                lifespan: 250, scale: { start: 0.9, end: 0 },
-                tint: [0x00ccff, 0xffaa00], frequency: 30, blendMode: 'ADD'
-            }).setDepth(5).startFollow(w.player, 0, 28);
+            // Phaser only simulates; the Three.js view draws everything.
+            this.cameras.main.setVisible(false);
+            DF.render3d.init();
+            this.events.on('postupdate', (time, delta) => DF.render3d.render(time, delta));
 
             this.physics.add.overlap(w.playerBullets, w.enemies, DF.weapons.onBoltHitEnemy);
             this.physics.add.overlap(w.player, w.enemyBullets, (p, bolt) => {

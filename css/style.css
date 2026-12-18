@@ -87,3 +87,19 @@ body {
     align-items: center; cursor: pointer; pointer-events: auto;
 }
 #btn-restart:hover { background: #00ccff; color: #000; }
+
+#game-container { position: absolute; inset: 0; }
+#game-container canvas { display: block; }
+#phaser-sim { display: none; }
+
+#fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.float-score {
+    position: absolute; transform: translate(-50%, -50%);
+    color: #ffd700; font-weight: bold; font-size: 16px;
+    text-shadow: 0 0 8px rgba(255, 200, 0, 0.8);
+    animation: float-up 0.8s ease-out forwards;
+}
+@keyframes float-up {
+    from { opacity: 1; transform: translate(-50%, -50%); }
+    to   { opacity: 0; transform: translate(-50%, calc(-50% - 40px)); }
+}
